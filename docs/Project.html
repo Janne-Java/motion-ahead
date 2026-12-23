@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src 'self' data:;base-uri 'none';form-action 'none'">
+<title>Components and license · Motion Ahead</title><style>
+*{box-sizing:border-box}html{background:#0b1220;color:#f2f6ff;font:17px/1.53 system-ui,sans-serif}body{margin:0 auto;width:min(1190px,100%);padding:0 clamp(16px,4.6vw,50px)}
+header,footer,.brand,nav,.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:24px 0;border-bottom:1px solid #283449}
+a{color:#d4c3ff;text-decoration-thickness:1px;text-underline-offset:5px;font-weight:600}a:hover{color:white}a:focus-visible{outline:3px solid #ffd189;outline-offset:5px}.brand{gap:10px;font-weight:780;letter-spacing:-.03em;font-size:1.2rem}nav{gap:20px;font-size:.92rem}.logo{height:36px;width:36px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,48px);align-items:center;padding:clamp(40px,6.6vw,80px) 0}
+h1,h2,h3{letter-spacing:-.045em;line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(2.15rem,4.2vw,3.55rem)}h1 span{color:#71e6cf}.eyebrow{font-size:.77rem;letter-spacing:.13em;color:#9eb0ca;font-weight:730;margin:0 0 16px}
+p{color:#bfcbdf;margin:16px 0 24px}figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:22px;border:1px solid #303e54}figcaption{font-size:.85rem;color:#b9c9de;padding:12px 0 0;max-width:60ch}
+.actions a{padding:13px 18px;font-size:.96rem;border-radius:12px;display:inline-block;text-decoration:none;background:#203049;color:#e3eaf7}
+.actions a:first-child{color:#09241e;background:#73ecd1}.actions a:hover{filter:brightness(1.13)}h2{font-size:1.8rem}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:22px}
+.choices a{display:block;padding:24px;background:#142034;border:1px solid #2c3a53;text-decoration:none;border-radius:17px}
+.choices a:hover{border-color:#ad90f0;background:#1a2841}.choices small{color:#79e3ce;font-size:.82rem;letter-spacing:.08em}h3{margin-top:15px;font-size:1.26rem;color:#f7f7ff}.choices p{margin:11px 0 0;font-weight:400;font-size:.96rem}
+aside{padding:25px 0 5px}aside p{font-size:.94rem}footer{border-top:1px solid #283449;border-bottom:0;font-size:.9rem;color:#b4c4db;margin-bottom:20px}
+@media(max-width:850px){.hero,.choices{grid-template-columns:1fr}.hero{gap:30px}h1{font-size:clamp(2.05rem,7vw,3rem)}figure{max-width:580px}.choices a{padding:18px}nav{gap:13px}header{padding:17px 0}.brand{font-size:1.1rem}}
+
+[hidden]{display:none!important}.subnav{display:flex;gap:12px 24px;flex-wrap:wrap;font-size:.92rem;margin:20px auto 0}strong{color:#eef6ff}
+@media(max-width:450px){.actions a{flex-grow:1;text-align:center}.brand{font-size:1.04rem}nav{gap:15px}.hero{padding-top:32px}.choices h3{margin-top:8px}figcaption{font-size:.9rem}}
+
+body{max-width:980px}main{padding:42px 0}h1{font-size:clamp(2rem,4.1vw,3rem)}h2{font-size:1.45rem;margin-top:1.7em}li{color:#c3d1e5;margin:.6em 0}ul{padding-left:22px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #394d69;padding:11px 9px}th:first-child{text-align:left}th{font-size:.95em}td{color:#d5dff2}thead th{color:#78edd2}tbody tr:nth-child(odd){background:#142034}
+.scroller{overflow-x:auto;margin:20px 0}.note{border-left:3px solid #78edd2;padding:14px 19px;background:#192940;border-radius:4px 14px 14px 4px;color:#e3eaf7}
+code{font:95% ui-monospace,monospace;color:#e1cfff;overflow-wrap:anywhere}button,select,textarea{font:inherit;color:inherit;padding:.6em .9em;border-radius:10px;border:1px solid #4f6788;background:#182941}
+button{cursor:pointer;font-size:1rem;font-weight:650}button:hover{background:#294361}button:disabled{opacity:.55;cursor:default}button.primary{color:#0a2728;background:#75eace}button:focus-visible,select:focus-visible,textarea:focus-visible,.scroller:focus-visible{outline:3px solid #ffcf78;outline-offset:3px}
+#form{background:#142034;border-radius:18px;border:1px solid #344661;padding:clamp(14px,3vw,26px)}#form h2{margin:12px 0}#form p{margin:10px 0 17px}textarea,select{width:100%;margin-top:.45em;font-size:1rem}textarea{resize:vertical;min-height:75px}#form label{display:block;color:#cad8ea;font-weight:600;margin:14px 0}#form .actions{gap:8px}#form .actions button{flex-grow:1}#timer{font:700 1.3rem ui-monospace,monospace;color:#79e5d0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}progress{width:100%;accent-color:#72e6d3;margin:10px 0}#summary{margin-top:6px}#list button{padding:.25em .6em;font-size:.88rem}#list th{font-weight:550;min-width:8em}#result{color:#f6cb83}.tiny{font-size:.94rem} 
+@media(max-width:560px){th,td{font-size:.84rem;padding:9px 5px}main{padding-top:24px}#form .actions button{flex-basis:40%}body{font-size:16px}}
+@media print{body,html{color:#232d3d;background:white;padding:0}nav,button,progress,#form,footer{display:none}p,th,td,li,strong,code,thead th,.note{color:#192942!important}table{font-size:10pt}tr{break-inside:avoid}}
+
+main{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#dce7f6;font:15px/1.58 ui-monospace,monospace}
+summary{cursor:pointer;font-weight:700;color:#d6c6ff;padding:14px 0}
+summary:focus-visible{outline:2px solid #ffc678}details{border-block:1px solid #324259}main h2{margin-bottom:13px}
+.menu{display:flex;gap:12px 20px;flex-wrap:wrap;margin:23px 0 0}.actions{margin-top:24px}main li a{font-size:.98em}
+@media(max-width:500px){.actions a{flex-grow:1}}
+</style></head><body><header><div class="brand"><svg viewBox="0 0 44 44" class="logo" fill="none" aria-hidden="true"><path stroke="#65eed1" stroke-width="3.3" d="M19 6h-6a7 7 0 0 0-7 7v5m0 8v5a7 7 0 0 0 7 7h6"/><path stroke="#c5a5ff" stroke-width="3.3" d="M25 6h6a7 7 0 0 1 7 7v5m0 8v5a7 7 0 0 1-7 7h-6"/><circle stroke="#c5a5ff" stroke-width="2.8" cx="26" cy="22" r="8.3"/><circle stroke="#65eed1" stroke-width="2.8" fill="#121922" cx="18" cy="22" r="8.3"/><circle cx="18" cy="22" r="2" fill="#65eed1"/></svg>Motion Ahead</div>
+<nav aria-label="Resources"><a href="app.html" target="_blank" rel="noopener">Open app ↗</a><a href="Demo-Guide.pdf">Demo guide</a></nav></header>
+<main><div class="eyebrow">MOTION AHEAD &nbsp; / &nbsp; 2.3.0</div><h1>How Motion Ahead works</h1>
+<p>When you move a hand, the app first estimates where it is. A separate motion model predicts what may happen next. Only after the chosen time has passed does it compare the original prediction with an observation.</p>
+<nav class="menu" aria-label="On this page"><a href="#parts">Components</a><a href="#privacy">Privacy</a><a href="#terms">License</a><a href="#source">Source code</a></nav>
+<h2 id="parts">What runs in your browser?</h2>
+<p>The example and pointer use local JavaScript, an adaptive motion estimator and Canvas graphics. Camera and video tracking add MediaPipe Tasks Vision 0.10.35 with WebAssembly. Web Workers handle frame analysis where available. The website loads vision files on demand. The separate HTML download embeds them.</p>
+<ul>
+<li><strong>Hand Landmarker Full</strong> tracks up to two hands. The estimator uses the wrist and knuckles to locate the center of the palm.</li>
+<li><strong>Pose Landmarker Lite</strong> follows a person’s body. It can use the shoulder and elbow to help anticipate a reach.</li>
+<li><strong>Face Landmarker</strong> supplies selected landmarks for an optional calibrated gaze cue. The app does not identify a person.</li>
+<li><strong>EfficientDet-Lite0</strong> detects common objects. The app maps 79 object categories. Background comparison can flag other changes, while a taught color pattern can help recognize an item again.</li>
+<li><strong>Motion estimator</strong> uses speed, curvature, braking, learned corrections and repeating motion. It checks eight forecast times, from 100 ms to 5 s. A change of intent can defeat the prediction.</li></ul>
+<p>See <a href="Validation.html">measured errors</a> for reproducible examples and limits. The white-on-dark app uses Manrope and IBM Plex Mono. The PDF uses Manrope and IBM Plex Sans. The practice video is a 24-second synthetic WebM clip. The project thumbnail shows simulated motion.</p>
+<div class="note"><strong>Inspect the files</strong><br><a href="licenses/SOURCES.txt">Sources and hashes</a> · <a href="licenses/Components.json">Full JSON inventory</a> · <a href="licenses/Apache-2.0.txt">Apache 2.0</a> · <a href="licenses/OFL-Manrope.txt">Manrope</a> · <a href="licenses/OFL-Plex.txt">Plex Mono</a> · <a href="licenses/OFL-PlexSans.txt">Plex Sans</a> · <a href="licenses/Third-Party-Notices.txt">Supplemental notices</a></div>
+<p class="tiny">The supplemental notices come from a different MediaPipe distribution (1.5.0). Their 129 headings are indexed for transparency. They do not prove which dependencies were linked into runtime 0.10.35.</p>
+<h2 id="privacy">Where does the data go?</h2>
+<p>The app does not send movement, camera frames, video files or learned patterns to a backend. The hosting provider receives ordinary page requests. GitHub Pages logs IP addresses. The offline download can run without networking. Your browser may remember permissions.</p>
+<p><strong>Stop camera</strong> releases the webcam. Pause and hiding the camera image leave the webcam active. Close the tab to end the session. Previously exported files remain on your device. Keep motion data and custom object templates private.</p>
+<h2 id="terms">What use is permitted?</h2>
+<p>Personal, non-commercial use and private non-production evaluation are free. Commercial use of original protected project material requires a separate written agreement signed in advance. This includes paid services, client work, business operations and commercial product integration.</p>
+<p>The project seeks a small share of revenue from the licensed offering. Any rate, threshold and reporting terms are negotiated before use. The public license sets no automatic payment. Third-party components retain their own licenses.</p>
+<details><summary>Read the full project license</summary><pre>Motion Ahead Personal Use and Evaluation License
+Version 1.0, applicable to Motion Ahead 2.3.0
+Copyright 2026 the respective Motion Ahead rights holders.
+All rights reserved except as granted below.
+
+1. Scope
+
+&quot;Project Materials&quot; means the copyrightable original code, interface,
+documentation, tests, illustrations and sample content of Motion Ahead
+distributed with this license, to the extent the applicable rights holder
+is entitled to license them. &quot;You&quot; is the individual or entity exercising
+the permissions below. Third-party components are excluded under section 5.
+
+2. Free personal use and evaluation
+
+You may download, copy, inspect, build, run and privately modify the Project
+Materials worldwide, without a fee, for your own personal, non-commercial
+use. You may demonstrate the unmodified app for non-commercial teaching
+or learning. An individual or entity may also make private copies and run
+non-production tests solely to evaluate whether to request a commercial
+license. This evaluation permission excludes production use, client work,
+revenue-generating use and incorporation into a commercial offering.
+
+Keep this license and the relevant copyright and attribution notices with
+your copies. To share the project, point people to the original public
+repository, project site or release. No other redistribution, public hosting,
+sublicensing or publication of modified copies is granted under this license.
+
+3. Commercial use requires a separate written agreement
+
+Before using the Project Materials, in whole or in part, for commercial
+purposes, obtain a separate written commercial license signed by you and
+the authorized rights holder or holders. This applies to original and
+modified versions, including commercial internal deployment, paid client
+projects, resale, paid or advertising-supported services, commercial
+hosting and integration into a commercial product or service.
+
+The commercial agreement must specify the authorized uses and compensation,
+including any agreed revenue share, its calculation basis, threshold,
+reporting and payment terms. Commercial terms are negotiated before use.
+This public license sets no royalty rate or revenue threshold. Reaching a
+particular level of revenue does not create permission. A request, silence,
+a payment or a public discussion alone does not grant a commercial license.
+
+See COMMERCIAL.md in the project for the request procedure.
+
+4. Limits and termination
+
+The permissions in section 2 are conditional on compliance with this
+license. If you breach these conditions, those permissions end and you
+must stop use and remove unauthorized copies, subject to mandatory law.
+No rights to use names or branding to suggest endorsement are granted.
+The license does not claim ownership of your input, movements, videos,
+personal notes or exported data.
+
+5. Third-party material and other rights
+
+The license does not cover third-party models, libraries, runtimes,
+fonts, independent notices or other third-party works. Their own terms
+govern them, including rights to use them independently and commercially.
+See COMPONENTS.md and the bundled licenses directory. No share of revenue
+is claimed through this license for independently used third-party works,
+unprotected ideas or an independent implementation without Project Materials.
+
+Nothing here restricts rights under applicable mandatory law, including
+non-waivable software exceptions, or permissions granted independently
+under the GitHub Terms of Service, including viewing and forking a public
+repository through GitHub. All rights not granted are reserved.
+
+6. Warranty and liability
+
+The Project Materials are provided as available, without warranties of
+accuracy, suitability, merchantability or fitness for a particular purpose,
+to the extent permitted by law. Predictions may fail. Do not rely on them
+for safety, medical or other high-stakes decisions. To the extent permitted
+by law, rights holders are not liable for loss or damage arising from use
+or inability to use the Project Materials. Nothing in this license excludes
+liability or rights that applicable law does not allow to be excluded.
+</pre></details>
+<p>For a commercial inquiry, open an issue titled <strong>Commercial license request</strong> on the original project repository and ask for a private channel. Never put customer information, financial data or personal contact details into a public issue.</p>
+<h2 id="source">Code, tests and documentation</h2>
+<p>The complete download includes the <strong>Source</strong> directory. Start with README.md and COMPONENTS.md. See TECHNICAL.md for the prediction algorithm and build commands, DATA_FORMATS.md for exports and TESTING.md for repeatable checks. The commercial procedure is in COMMERCIAL.md.</p>
+<div class="actions"><a href="app.html">Open app</a><a href="Demo-Guide.pdf">Demo guide (PDF)</a><a id="repo" hidden>Source on GitHub ↗</a></div>
+<script>
+const account=location.hostname.match(/^([a-z0-9-]+)[.]github[.]io$/i);
+const project=location.pathname.split('/')[1];
+if(account&&/^[a-z0-9][a-z0-9_.-]*$/i.test(project)){
+ const a=document.getElementById('repo');a.href='https://github.com/'+account[1]+'/'+project;a.hidden=false;
+}
+</script></main><footer><span>Motion Ahead 2.3.0</span><nav aria-label="Further reading"><a href="Validation.html">Test results</a><a href="User-Test.html">First-use test</a><a href="Project.html">Components &amp; license</a></nav></footer></body></html>

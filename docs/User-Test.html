@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src 'self' data:;base-uri 'none';form-action 'none'">
+<title>First-use test · Motion Ahead</title><style>
+*{box-sizing:border-box}html{background:#0b1220;color:#f2f6ff;font:17px/1.53 system-ui,sans-serif}body{margin:0 auto;width:min(1190px,100%);padding:0 clamp(16px,4.6vw,50px)}
+header,footer,.brand,nav,.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:24px 0;border-bottom:1px solid #283449}
+a{color:#d4c3ff;text-decoration-thickness:1px;text-underline-offset:5px;font-weight:600}a:hover{color:white}a:focus-visible{outline:3px solid #ffd189;outline-offset:5px}.brand{gap:10px;font-weight:780;letter-spacing:-.03em;font-size:1.2rem}nav{gap:20px;font-size:.92rem}.logo{height:36px;width:36px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,48px);align-items:center;padding:clamp(40px,6.6vw,80px) 0}
+h1,h2,h3{letter-spacing:-.045em;line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(2.15rem,4.2vw,3.55rem)}h1 span{color:#71e6cf}.eyebrow{font-size:.77rem;letter-spacing:.13em;color:#9eb0ca;font-weight:730;margin:0 0 16px}
+p{color:#bfcbdf;margin:16px 0 24px}figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:22px;border:1px solid #303e54}figcaption{font-size:.85rem;color:#b9c9de;padding:12px 0 0;max-width:60ch}
+.actions a{padding:13px 18px;font-size:.96rem;border-radius:12px;display:inline-block;text-decoration:none;background:#203049;color:#e3eaf7}
+.actions a:first-child{color:#09241e;background:#73ecd1}.actions a:hover{filter:brightness(1.13)}h2{font-size:1.8rem}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:22px}
+.choices a{display:block;padding:24px;background:#142034;border:1px solid #2c3a53;text-decoration:none;border-radius:17px}
+.choices a:hover{border-color:#ad90f0;background:#1a2841}.choices small{color:#79e3ce;font-size:.82rem;letter-spacing:.08em}h3{margin-top:15px;font-size:1.26rem;color:#f7f7ff}.choices p{margin:11px 0 0;font-weight:400;font-size:.96rem}
+aside{padding:25px 0 5px}aside p{font-size:.94rem}footer{border-top:1px solid #283449;border-bottom:0;font-size:.9rem;color:#b4c4db;margin-bottom:20px}
+@media(max-width:850px){.hero,.choices{grid-template-columns:1fr}.hero{gap:30px}h1{font-size:clamp(2.05rem,7vw,3rem)}figure{max-width:580px}.choices a{padding:18px}nav{gap:13px}header{padding:17px 0}.brand{font-size:1.1rem}}
+
+[hidden]{display:none!important}.subnav{display:flex;gap:12px 24px;flex-wrap:wrap;font-size:.92rem;margin:20px auto 0}strong{color:#eef6ff}
+@media(max-width:450px){.actions a{flex-grow:1;text-align:center}.brand{font-size:1.04rem}nav{gap:15px}.hero{padding-top:32px}.choices h3{margin-top:8px}figcaption{font-size:.9rem}}
+
+body{max-width:980px}main{padding:42px 0}h1{font-size:clamp(2rem,4.1vw,3rem)}h2{font-size:1.45rem;margin-top:1.7em}li{color:#c3d1e5;margin:.6em 0}ul{padding-left:22px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #394d69;padding:11px 9px}th:first-child{text-align:left}th{font-size:.95em}td{color:#d5dff2}thead th{color:#78edd2}tbody tr:nth-child(odd){background:#142034}
+.scroller{overflow-x:auto;margin:20px 0}.note{border-left:3px solid #78edd2;padding:14px 19px;background:#192940;border-radius:4px 14px 14px 4px;color:#e3eaf7}
+code{font:95% ui-monospace,monospace;color:#e1cfff;overflow-wrap:anywhere}button,select,textarea{font:inherit;color:inherit;padding:.6em .9em;border-radius:10px;border:1px solid #4f6788;background:#182941}
+button{cursor:pointer;font-size:1rem;font-weight:650}button:hover{background:#294361}button:disabled{opacity:.55;cursor:default}button.primary{color:#0a2728;background:#75eace}button:focus-visible,select:focus-visible,textarea:focus-visible,.scroller:focus-visible{outline:3px solid #ffcf78;outline-offset:3px}
+#form{background:#142034;border-radius:18px;border:1px solid #344661;padding:clamp(14px,3vw,26px)}#form h2{margin:12px 0}#form p{margin:10px 0 17px}textarea,select{width:100%;margin-top:.45em;font-size:1rem}textarea{resize:vertical;min-height:75px}#form label{display:block;color:#cad8ea;font-weight:600;margin:14px 0}#form .actions{gap:8px}#form .actions button{flex-grow:1}#timer{font:700 1.3rem ui-monospace,monospace;color:#79e5d0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}progress{width:100%;accent-color:#72e6d3;margin:10px 0}#summary{margin-top:6px}#list button{padding:.25em .6em;font-size:.88rem}#list th{font-weight:550;min-width:8em}#result{color:#f6cb83}.tiny{font-size:.94rem} 
+@media(max-width:560px){th,td{font-size:.84rem;padding:9px 5px}main{padding-top:24px}#form .actions button{flex-basis:40%}body{font-size:16px}}
+@media print{body,html{color:#232d3d;background:white;padding:0}nav,button,progress,#form,footer{display:none}p,th,td,li,strong,code,thead th,.note{color:#192942!important}table{font-size:10pt}tr{break-inside:avoid}}
+</style></head><body><header><div class="brand"><svg viewBox="0 0 44 44" class="logo" fill="none" aria-hidden="true"><path stroke="#65eed1" stroke-width="3.3" d="M19 6h-6a7 7 0 0 0-7 7v5m0 8v5a7 7 0 0 0 7 7h6"/><path stroke="#c5a5ff" stroke-width="3.3" d="M25 6h6a7 7 0 0 1 7 7v5m0 8v5a7 7 0 0 1-7 7h-6"/><circle stroke="#c5a5ff" stroke-width="2.8" cx="26" cy="22" r="8.3"/><circle stroke="#65eed1" stroke-width="2.8" fill="#121922" cx="18" cy="22" r="8.3"/><circle cx="18" cy="22" r="2" fill="#65eed1"/></svg>Motion Ahead</div>
+<nav aria-label="Resources"><a href="app.html" target="_blank" rel="noopener">Open app ↗</a><a href="Demo-Guide.pdf">Demo guide</a></nav></header>
+<main><div class="eyebrow">MOTION AHEAD &nbsp; / &nbsp; 2.3.0</div><h1>First-use test</h1><p>Open the app in another tab or window. Read one task at a time to the participant. Select <strong>Start timer</strong>, let them try, then record the outcome. Use Skip when a task requires unavailable equipment or consent.</p>
+<div id="form"><div class="row"><strong id="step"></strong><span id="timer">0:00</span></div><progress id="progress" max="18" value="0" aria-label="Recorded tasks"></progress>
+<label>Task<select id="choose"></select></label>
+<h2 id="task" tabindex="-1"></h2><p id="prompt"></p>
+<div class="actions"><button id="start" class="primary">Start timer</button><button id="prev">Previous</button><button id="next">Next</button></div>
+<label>Anonymous observation (optional)<textarea id="notes" placeholder="What was confusing or difficult?" maxlength="500"></textarea></label>
+<p id="result" class="tiny"></p><div class="actions" id="actions"><button data-grade="Independent">Independent</button><button data-grade="With help">With help</button><button data-grade="Unfinished">Unfinished</button><button data-grade="Skipped">Skip</button></div>
+</div>
+<h2 id="summaryTitle" tabindex="-1">Session summary</h2><p id="summary" role="status"></p><div class="actions"><button class="primary" id="csv">Export CSV</button><button id="clear">Reset form</button></div>
+<div class="scroller"><table aria-label="Recorded tasks" hidden id="records"><thead><tr><th scope="col">Task</th><th scope="col">Outcome</th><th scope="col">Time</th><th scope="col">Review</th></tr></thead><tbody id="list"></tbody></table></div>
+<p class="note">Keep names and personal details out of the notes. Records stay in this tab until you reset, reload or close it. Exported files remain on your device. This page does not send results to the project.</p>
+<script>const tasks=[["Start without a camera", "Get a hand moving without granting camera access."], ["Make your own path", "Draw a slow circle using a mouse or touch. Change direction. Explain what the purple point represents."], ["Look five seconds ahead", "Find a repeating example, set the forecast to five seconds and wait for an outcome."], ["Inspect a miss", "Find a replay of a large error. Explain the yellow marker."], ["Compare predictions", "Compare one, three and five seconds for the same movement. Find the smallest average miss."], ["Follow an object", "Open the included block video. Show the block, teach a name and check what happens when it comes back."], ["Correct the layout", "Add a target, rename it and remove it. Restore the target."], ["Test a reach", "Move toward one object and finish on another. Identify which guess counted."], ["Play a round", "Try to fool the first guess in a game without a camera."], ["Try reaction timing", "Wait for the game to light up a target and reach it. See what happens on a false start."], ["Teach a gesture", "Teach a new gesture and see whether the app recognizes a new attempt."], ["Check a camera", "Optional. With consent, start the webcam, show a hand and test the full-body setting."], ["Try the gaze cue", "Optional. Try to calibrate gaze, or cancel the calibration and return to tracking."], ["Find a new item", "Optional. With a fixed camera, capture an empty table and introduce an item. Explain whether it was named automatically."], ["Check a local video", "Optional. Load a short clip, change playback speed and find an example of a checked prediction."], ["Export results", "Save a comparison table and locate a row with a five-second delay."], ["Protect your data", "Stop the camera if active. Find the profile controls and explain what will remain if you close the tab."], ["Hand over the device", "Clear the session for a new visitor. Check that the webcam is no longer active and your custom item is gone."]];
+const $=id=>document.getElementById(id);
+let index=0,records=[],started=null;
+const clock=sec=>Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+const elapsed=()=>Math.floor((performance.now()-started)/1000);
+for(const [i,t] of tasks.entries())$('choose').add(new Option((i+1)+' · '+t[0],i));
+function refresh(){
+ const all=records.filter(Boolean);
+ $('list').replaceChildren();$('progress').value=all.length;
+ $('csv').disabled=!all.length;$('records').hidden=!all.length;
+ $('summary').textContent=all.length+' / '+tasks.length+' recorded. '+['Independent','With help','Unfinished','Skipped'].map(g=>g+' '+all.filter(r=>r.grade===g).length).join(' · ');
+ records.forEach((v,i)=>{
+  if(!v)return;
+  const row=$('list').insertRow(),th=document.createElement('th');
+  th.scope='row';th.textContent=(i+1)+'. '+tasks[i][0];row.append(th);
+  row.insertCell().textContent=v.grade;
+  row.insertCell().textContent=v.seconds==null?'—':clock(v.seconds);
+  const a=document.createElement('button');a.textContent='Review';a.setAttribute('aria-label','Review '+tasks[i][0]);a.onclick=()=>jump(i);a.disabled=started!==null;row.insertCell().append(a);
+ });
+}
+function display(i,focus=true){
+ index=i;started=null;const r=records[i];$('choose').value=String(i);
+ $('step').textContent='Task '+(i+1)+' of '+tasks.length;$('task').textContent=tasks[i][0];$('prompt').textContent=tasks[i][1];
+ $('notes').value=r?.note||'';$('timer').textContent=clock(r?.seconds||0);$('result').textContent=r?'Recorded as '+r.grade+'. Restart to replace this result.':'Start the timer to record an outcome, or skip this task.';
+ $('start').textContent=r?'Restart timer':'Start timer';$('start').disabled=$('choose').disabled=false;
+ $('prev').disabled=!i;$('next').disabled=i===tasks.length-1;
+ for(const btn of $('actions').children)btn.disabled=btn.dataset.grade!=='Skipped';
+ refresh();if(focus)$('task').focus();
+}
+function jump(i){
+ if(started!==null)return;
+ if($('notes').value!==(records[index]?.note||'')&&!confirm('Discard edits to this note?')){$('choose').value=String(index);return;}
+ display(i);
+}
+$('choose').onchange=()=>jump(+$('choose').value);
+$('prev').onclick=()=>jump(index-1);$('next').onclick=()=>jump(index+1);
+$('start').onclick=()=>{
+ started=performance.now();$('timer').textContent='0:00';$('result').textContent='Timer running. Select the outcome when the participant finishes.';
+ $('prev').disabled=$('next').disabled=$('choose').disabled=$('start').disabled=true;
+ for(const btn of $('actions').children)btn.disabled=false;refresh();
+};
+setInterval(()=>{if(started!==null)$('timer').textContent=clock(elapsed());},200);
+for(const btn of $('actions').children)btn.onclick=()=>{
+ const grade=btn.dataset.grade;
+ if(started===null&&grade!=='Skipped')return;
+ if(started===null&&records[index]&&!confirm('Replace this result with Skipped?'))return;
+ records[index]={grade,seconds:grade==='Skipped'?null:elapsed(),note:$('notes').value};
+ const next=tasks.findIndex((t,i)=>i>index&&!records[i]);
+ const pending=next<0?tasks.findIndex((t,i)=>!records[i]):next;
+ display(pending<0?index:pending,pending>=0);if(pending<0)$('summaryTitle').focus();
+};
+$('clear').onclick=()=>{if(confirm('Clear all results and notes in this tab?')){records=[];display(0);}};
+$('csv').onclick=()=>{
+ const quote=x=>{let s=String(x??'').replace(/[\u0000-\u001f]/g,' ');if(/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+ const rows=[['number','task','outcome','seconds','note']];
+ records.forEach((v,i)=>{if(v)rows.push([i+1,tasks[i][0],v.grade,v.seconds,v.note]);});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='MotionAhead_UserTest.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+display(0,false);
+</script></main>
+<footer><span>Motion Ahead 2.3.0</span><nav aria-label="Further reading"><a href="Validation.html">Test results</a><a href="User-Test.html">First-use test</a><a href="Project.html">Components &amp; license</a></nav></footer></body></html>

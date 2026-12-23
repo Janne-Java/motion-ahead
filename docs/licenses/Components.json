@@ -1,0 +1,349 @@
+{
+  "project": "Motion Ahead",
+  "version": "2.3.0",
+  "hash_scope": "Decoded payloads and named files. No changes to the upstream model weights.",
+  "resources": [
+    {
+      "name": "vision_bundle.mjs",
+      "source": "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-0.10.35.tgz",
+      "path": "docs/models/mp.js",
+      "license": "Apache-2.0",
+      "version": "0.10.35",
+      "bytes": 136993,
+      "sha256": "55d7ab624fbb70dcc5adc4ae6d7ea9cfcb569139d3dbfbf2b1deafcb966bc0fe",
+      "members": []
+    },
+    {
+      "name": "vision_wasm_internal.js",
+      "source": "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-0.10.35.tgz",
+      "path": "docs/models/loader.js",
+      "license": "Apache-2.0",
+      "version": "0.10.35",
+      "bytes": 322044,
+      "sha256": "e7fd9858e8e8f221d9b96eddc11f8e077f263e0b7bbd79d3cbe882b134274f8c",
+      "members": []
+    },
+    {
+      "name": "vision_wasm_internal.wasm",
+      "source": "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-0.10.35.tgz",
+      "path": "docs/models/wasm.js",
+      "license": "Apache-2.0",
+      "version": "0.10.35",
+      "bytes": 11153617,
+      "sha256": "6a5c64584c2ab61c763b6e204afbdbc7ce1caf7f5216187322bca8df94f646bc",
+      "members": []
+    },
+    {
+      "name": "hand_landmarker.task",
+      "source": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+      "path": "docs/models/hand.js",
+      "license": "Apache-2.0",
+      "version": "1",
+      "bytes": 7819105,
+      "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "members": [
+        {
+          "name": "hand_detector.tflite",
+          "bytes": 2339878,
+          "sha256": "945f713bc23570bd4ed60f848c401dc8eaf95713183d43ba14cf12e467d27a7d",
+          "members": [
+            {
+              "name": "labels.txt",
+              "bytes": 4,
+              "sha256": "f5afa2b3773eb81b5eb8b0e5111d9945868ffb2dd5ffd4a51f144e43b730b6f4",
+              "members": []
+            }
+          ]
+        },
+        {
+          "name": "hand_landmarks_detector.tflite",
+          "bytes": 5478949,
+          "sha256": "6acda74af3fbf40e68265c20c7394b2bad81a16a481dcd79ad7a081887c3d6b9",
+          "members": [
+            {
+              "name": "handedness.txt",
+              "bytes": 11,
+              "sha256": "3b82f0246870fec456c8632d455a4e1d5648d2836a7a513a271781144f525916",
+              "members": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pose_landmarker_lite.task",
+      "source": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
+      "path": "docs/models/pose.js",
+      "license": "Apache-2.0",
+      "version": "1",
+      "bytes": 5777746,
+      "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+      "members": [
+        {
+          "name": "pose_detector.tflite",
+          "bytes": 2959078,
+          "sha256": "46837eb883e6ec75b52c5f5ff6a9b78bd35e66c13f95e8c3566c582d146cb1d9",
+          "members": []
+        },
+        {
+          "name": "pose_landmarks_detector.tflite",
+          "bytes": 2818390,
+          "sha256": "ad6cfd3c903eb31a4ee788b809e45ecf9fa69923b69b9f3f2d9ae616ff433e58",
+          "members": []
+        }
+      ]
+    },
+    {
+      "name": "face_landmarker.task",
+      "source": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+      "path": "docs/models/face.js",
+      "license": "Apache-2.0",
+      "version": "1",
+      "bytes": 3758596,
+      "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+      "members": [
+        {
+          "name": "face_detector.tflite",
+          "bytes": 229746,
+          "sha256": "b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f",
+          "members": []
+        },
+        {
+          "name": "face_landmarks_detector.tflite",
+          "bytes": 2553590,
+          "sha256": "c7d54204ce0448474c7f3fa9af494787c0965cbdd6f20fc72867e43046bd43d5",
+          "members": []
+        },
+        {
+          "name": "geometry_pipeline_metadata_landmarks.binarypb",
+          "bytes": 19376,
+          "sha256": "bdbcda96dfcb7da883da124aaa2c55dee49770d934f0fcc71747f8c21bdc75b4",
+          "members": []
+        },
+        {
+          "name": "face_blendshapes.tflite",
+          "bytes": 955312,
+          "sha256": "4f36dded049db18d76048567439b2a7f58f1daabc00d78bfe8f3ad396a2d2082",
+          "members": []
+        }
+      ]
+    },
+    {
+      "name": "efficientdet_lite0.tflite",
+      "source": "https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/int8/1/efficientdet_lite0.tflite",
+      "path": "docs/models/object.js",
+      "license": "Apache-2.0",
+      "version": "1",
+      "bytes": 4602795,
+      "sha256": "0720bf247bd76e6594ea28fa9c6f7c5242be774818997dbbeffc4da460c723bb",
+      "members": [
+        {
+          "name": "labels.txt",
+          "bytes": 661,
+          "sha256": "f8803ef7900160c629d570848dfda4175e21667bf7b71f73f8ece4938c9f2bf2",
+          "members": []
+        }
+      ]
+    },
+    {
+      "name": "Manrope variable",
+      "version": "4.505",
+      "license": "OFL-1.1",
+      "path": "src/resources.html.in",
+      "bytes": 164700,
+      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6"
+    },
+    {
+      "name": "IBM Plex Mono Medium",
+      "version": "2.3",
+      "license": "OFL-1.1",
+      "path": "src/resources.html.in",
+      "bytes": 136704,
+      "sha256": "a9b4c49bb299e05b5f6c481e7fb5e78943d2793249a0c8874ab574a2d1ea6755"
+    },
+    {
+      "name": "IBMPlexSans_400Regular.ttf",
+      "version": "3.201",
+      "license": "OFL-1.1",
+      "path": "tools/fonts/IBMPlexSans_400Regular.ttf",
+      "bytes": 218236,
+      "sha256": "8685116dfbcfa639621631c4af0ad62e52ddeb9979acbec0007ccef2e4801a27"
+    },
+    {
+      "name": "IBMPlexSans_700Bold.ttf",
+      "version": "3.201",
+      "license": "OFL-1.1",
+      "path": "tools/fonts/IBMPlexSans_700Bold.ttf",
+      "bytes": 218212,
+      "sha256": "cf74841e461235ac7205369329b14fd13a126af4c93927f8b287cad9aa6ffaab"
+    },
+    {
+      "name": "Manrope_700Bold.ttf",
+      "version": "4.505",
+      "license": "OFL-1.1",
+      "path": "tools/fonts/Manrope_700Bold.ttf",
+      "bytes": 97996,
+      "sha256": "42f1d9457585365aff770da0605923d5adceb8a390761c031a60ae076e93b0db"
+    },
+    {
+      "name": "samples/ColorBlock.webm",
+      "path": "docs/samples/ColorBlock.webm",
+      "license": "See LICENSE and separate third-party rights",
+      "bytes": 994874,
+      "sha256": "7607bc3baeea8bd0a6a400e3f39252953333cdc18fe2d49fe601890c8138208d"
+    },
+    {
+      "name": "forecast.svg",
+      "path": "docs/forecast.svg",
+      "license": "See LICENSE and separate third-party rights",
+      "bytes": 2305,
+      "sha256": "99c110da633e95c338f1d1cd4a95787a1b2132553ae7a2563be1b8c04ff4c23e"
+    },
+    {
+      "name": "Preview.png",
+      "path": "docs/Preview.png",
+      "license": "See LICENSE and separate third-party rights",
+      "bytes": 390880,
+      "sha256": "e34f96732f4f31692e385332043c888d8585a1274f489936718b107ec3f123b2"
+    },
+    {
+      "name": "Demo-Guide.pdf",
+      "path": "docs/Demo-Guide.pdf",
+      "license": "See LICENSE and separate third-party rights",
+      "bytes": 138241,
+      "sha256": "bacd81d742225e01bd84ef495ae03a1e9111e5a1ce22681747b9c2e6b99a6c33"
+    }
+  ],
+  "supplemental_notice_source": "MediaPipe Tasks Vision 1.5.0, separate distribution. Headings are not verified dependencies.",
+  "supplemental_notice_headings": [
+    "Abseil",
+    "ahash",
+    "aho-corasick",
+    "allocator-api2",
+    "arbitrary",
+    "audio_to_tactile",
+    "base64",
+    "bit-set",
+    "bit-vec",
+    "castaway",
+    "cfg-if",
+    "Closure Library",
+    "compact_str",
+    "cpuinfo",
+    "crossbeam-deque",
+    "crossbeam-epoch",
+    "crossbeam-utils",
+    "crubit",
+    "daachorse",
+    "Darts-clone",
+    "dary_heap",
+    "dawn",
+    "derive_arbitrary",
+    "derive_builder",
+    "derive_builder_macro",
+    "Eigen 3",
+    "either",
+    "emdawnwebgpu",
+    "emscripten/stable",
+    "equivalent",
+    "esaxx-rs",
+    "fancy-regex",
+    "FlatBuffers",
+    "foldhash",
+    "FP16",
+    "FXdiv",
+    "gemmlowp",
+    "getrandom",
+    "gloop",
+    "hashbrown",
+    "HEAD",
+    "highway",
+    "ICU4C",
+    "indexmap",
+    "itertools",
+    "itoa",
+    "JSBI",
+    "json",
+    "Khronos OpenGL headers",
+    "Kiss FFT",
+    "libc",
+    "libcppjieba",
+    "libresample",
+    "log",
+    "macro_rules_attribute",
+    "macro_rules_attribute-proc_macro",
+    "MediaPipe",
+    "minimal-lexical",
+    "minizip",
+    "ml_drift",
+    "monostate",
+    "monostate-impl",
+    "nom",
+    "odml",
+    "once_cell",
+    "Ooura FFT",
+    "opencl_headers",
+    "OpenCV",
+    "or-tools",
+    "paste",
+    "pastey",
+    "perfetto",
+    "pffft",
+    "ppv-lite86",
+    "Protocol Buffers",
+    "Protocol Buffers for Java",
+    "pthreadpool",
+    "rand",
+    "rand_chacha",
+    "rand_core",
+    "rand_core",
+    "rayon",
+    "rayon-cond",
+    "rayon-core",
+    "RE2",
+    "regex",
+    "regex-automata",
+    "regex-syntax",
+    "Riegeli",
+    "rnnoise",
+    "rules_rust",
+    "Rust libz bindings (Google patch)",
+    "rustversion",
+    "ruy",
+    "ryu",
+    "Safe HTML types for TypeScript",
+    "SafeInt",
+    "SentencePiece",
+    "serde",
+    "serde_core",
+    "serde_derive",
+    "serde_json",
+    "smallvec",
+    "spm_precompiled",
+    "src",
+    "static_assertions",
+    "stb",
+    "TCMalloc",
+    "TensorFlow",
+    "TensorFlow Lite Support",
+    "TF.Text",
+    "thiserror",
+    "thiserror-impl",
+    "tinyvec",
+    "tokenizers",
+    "tokenizers_cpp",
+    "tz database",
+    "unicode-normalization",
+    "unicode-segmentation",
+    "unicode_categories",
+    "UTF",
+    "utf8_range",
+    "WebRTC",
+    "XNNPACK",
+    "zerocopy",
+    "zerocopy-derive",
+    "zlib",
+    "zmij",
+    "Zstandard"
+  ]
+}

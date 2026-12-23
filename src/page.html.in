@@ -1,0 +1,325 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; font-src data:; connect-src blob:; worker-src blob:; img-src blob: data:; media-src blob:; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Ahead • 2.3.0</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ic-film" viewBox="0 0 24 24"><path d="M3 9a9.3 9.3 0 1 1 0 6M3 4v5h5"/><path d="m10 8 6 4-6 4Z"/></symbol>
+<symbol id="ic-list" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 16v-2m4 2V8m4 8v-5"/></symbol>
+<symbol id="ic-undo" viewBox="0 0 24 24"><path d="m8 4-5 5 5 5M3 9h12a5 5 0 0 1 0 10h-5"/></symbol>
+<symbol id="ic-cam" viewBox="0 0 24 24"><rect x="2.4" y="5" width="13.8" height="14" rx="3"/><path d="m16.5 10 5-3v10l-5-3"/></symbol>
+<symbol id="ic-mouse" viewBox="0 0 24 24"><rect x="5.1" y="1.8" width="13.8" height="20.4" rx="6.9"/><path d="M12 6v3"/></symbol>
+<symbol id="ic-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" fill="currentColor" rx="3"/></symbol>
+<symbol id="ic-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M9.3 9a2.8 2.8 0 1 1 4.5 2.3c-1.1.8-1.8 1.1-1.8 2.5M12 17v.1"/></symbol>
+<symbol id="ic-lock" viewBox="0 0 24 24"><path d="M12 2 4 5v6.2C4 16.8 9 20.6 12 22c3-1.4 8-5.2 8-10.8V5Z"/><path d="m8.6 11.6 2.3 2.4 4.6-4.9"/></symbol>
+<symbol id="ic-hand" viewBox="0 0 24 24"><path d="M7.3 13V5.8a1.6 1.6 0 0 1 3.2 0V11 3.5a1.6 1.6 0 0 1 3.2 0V11 5a1.6 1.6 0 0 1 3.2 0v7-4a1.6 1.6 0 1 1 3.2 0v6a7.7 7.7 0 0 1-13.6 5L2 12.5c-1.1-1.8 1.2-3.5 2.5-2Z"/></symbol>
+<symbol id="ic-game" viewBox="0 0 24 24"><path d="M8 5h8c3 0 4 1.6 4.6 4.6l1.5 7.2c.6 3.1-2.1 3.9-3.9 1.9L15.6 16H8.4l-2.6 2.7C4 20.7 1.3 19.9 1.9 16.8l1.5-7.2C4 6.6 5 5 8 5Z"/><path d="M6 10.5h4M8 8.5v4M15 11.5h.1M17.3 9.5h.1"/></symbol>
+<symbol id="ic-reset" viewBox="0 0 24 24"><path d="M4.6 9a8 8 0 1 1 .3 7M4.4 4.5V9h4.5"/></symbol>
+<symbol id="ic-dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M12 11v5M12 7.5v.1"/></symbol>
+<symbol id="ic-full" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+<symbol id="ic-play" viewBox="0 0 24 24"><path d="m7 4 12 8L7 20Z" fill="currentColor"/></symbol>
+<symbol id="ic-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="ic-close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="ic-wave" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+<symbol id="ic-box" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></symbol>
+<symbol id="ic-profile" viewBox="0 0 24 24"><path d="M4 21a8 7 0 0 1 16 0M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></symbol>
+<symbol id="ic-pose" viewBox="0 0 24 24"><path d="M14.4 4a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 0 1 4.8 0M3 9l9 1 9-1m-9 1v5m-5 7 5-7 5 7"/></symbol>
+<symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></symbol>
+<symbol id="ic-folder" viewBox="0 0 24 24"><path d="M2 18V5a1 1 0 0 1 1-1h6l3 3h8a1 1 0 0 1 1 1v2H6L2 19h17l3-9h-3"/></symbol>
+<symbol id="ic-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="ic-search" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></symbol>
+<symbol id="ic-settings" viewBox="0 0 24 24"><path d="M4 6h7m4 0h5M4 18h3m4 0h9M4 12h11m4 0h1M15 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M11 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M19 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></symbol>
+<symbol id="ic-chart" viewBox="0 0 24 24"><path d="M4 3v17h17M9 15V9m5 6V5m5 10v-4"/></symbol>
+<symbol id="ic-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="ic-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="ic-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M3 15v5h18v-5"/></symbol>
+<symbol id="ic-edit" viewBox="0 0 24 24"><path d="M3 21l5-1L21 7l-4-4L4 16ZM14 6l4 4"/></symbol>
+</defs></svg>
+<div class="shell">
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 44 44" class="logo" aria-hidden="true"><path stroke="var(--a)" stroke-width="3.3" d="M19 6h-6a7 7 0 0 0-7 7v5m0 8v5a7 7 0 0 0 7 7h6"/><path stroke="var(--b)" stroke-width="3.3" d="M25 6h6a7 7 0 0 1 7 7v5m0 8v5a7 7 0 0 1-7 7h-6"/><circle stroke="var(--b)" stroke-width="2.8" cx="26" cy="22" r="8.3"/><circle stroke="var(--a)" stroke-width="2.8" fill="#121922" cx="18" cy="22" r="8.3"/><circle cx="18" cy="22" r="2" fill="var(--a)" stroke="none"/></svg>
+    <h1>Motion Ahead</h1><span class="version">2.3.0</span>
+  </div>
+  <div class="actions"><span class="private"><svg><use href="#ic-lock"/></svg> Processed on this device</span>
+    <button id="journal" title="Results" aria-label="Results"><svg><use href="#ic-list"/></svg><span>Results</span></button>
+    <button id="profile"  title="My profile" aria-label="My profile"><svg><use href="#ic-profile"/></svg><span>My profile</span></button><button id="help" aria-label="Help" title="Help"><svg><use href="#ic-help"/></svg><span>Help</span></button>
+  </div>
+</header>
+<main>
+<section class="toolbar" aria-label="Activity">
+ <div class="tabs" role="group" aria-label="Activity">
+  <button data-tab="motion" aria-pressed="true"><svg><use href="#ic-pose"/></svg>Motion</button>
+  <button data-tab="objects" aria-pressed="false"><svg><use href="#ic-box"/></svg>Objects</button>
+  <button data-tab="game" aria-pressed="false"><svg><use href="#ic-game"/></svg>Games</button>
+  <button id="gestureMode" aria-pressed="false"><svg><use href="#ic-hand"/></svg>Gestures</button>
+ </div>
+ <div class="sources" role="group" aria-label="Input source">
+  <button id="example" aria-pressed="true"><svg><use href="#ic-play"/></svg>Example</button>
+  <button id="mouse"><svg><use href="#ic-mouse"/></svg><span>Pointer</span></button>
+  <button id="openVideo"><svg><use href="#ic-folder"/></svg><span>Open video</span></button><input id="videoFile" type="file" accept="video/mp4,video/webm,video/*" hidden>
+  <button id="camera" class="primary"><svg><use href="#ic-cam"/></svg><span>Start camera</span></button>
+ </div>
+</section>
+<div id="alert" role="status" hidden><span></span><button aria-label="Dismiss message"><svg><use href="#ic-close"/></svg></button></div>
+<div class="layout">
+ <section id="view" class="view" aria-label="Motion tracking">
+  <div id="gameKinds" class="settings" role="group" aria-label="Choose a game" hidden>
+    <button id="feint" aria-pressed="true"><svg><use href="#ic-game"/></svg>Fake-out</button>
+    <button id="reaction" aria-pressed="false"><svg><use href="#ic-clock"/></svg>Reaction</button>
+  </div>
+  <div id="board" class="board">
+   <video id="video" muted playsinline hidden></video>
+   <canvas id="scene" tabindex="-1" aria-describedby="hint" width="1400" height="840" aria-label="Current and predicted positions. In Pointer mode, move the mouse or drag a finger here."></canvas>
+   <div class="overlay">
+    <span id="status" class="status"><i></i><span id="statusText">Example motion</span></span>
+    <span id="cameraInfo" hidden></span>
+    <button id="pause" class="square" title="Pause" aria-label="Pause"><svg><use href="#ic-pause"/></svg></button>
+    <button id="expand" class="square" title="Full screen" aria-label="Full screen"><svg><use href="#ic-full"/></svg></button>
+   </div>
+   <button id="liveGo" hidden title="Open object tracking"><svg><use href="#ic-box"/></svg><span></span><svg><use href="#ic-next"/></svg></button>
+   <div class="prompt" id="prompt" hidden></div>
+   <div class="finish" id="finish" role="status" hidden>
+    <div><small id="roundTitle">FIVE ROUNDS</small><h2 id="score"></h2><p id="lead"></p>
+    <button id="again" class="primary">Play again</button><button id="back">Back</button></div>
+   </div>
+  </div>
+  <div id="scrub" hidden><span id="playback">0:00</span><input id="videoTime" type="range" min="0" value="0" step=".05" aria-label="Video position"><span id="duration"></span><select id="rate" title="Playback speed" aria-label="Playback speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select></div>
+  <div class="legend">
+    <span><i class="swatch now"></i>Now</span><span><i class="swatch ghost"></i><b id="legendText">Forecast +200 ms</b></span>
+    <span id="eyeLegend" hidden><i class="swatch eyeDot"></i>Gaze</span>
+    <div class="trailTools">
+    <button id="cycle" aria-pressed="false" title="Try a repeating motion"><svg><use href="#ic-wave"/></svg><span>Try a rhythm</span></button>
+    <label id="traceLabel"><input type="checkbox" id="trace" checked><i></i>Trail</label>
+    <label id="objectPathLabel" hidden title="Track a distinctive moving object and show its forecast as a diamond"><input type="checkbox" id="objectPath" checked><i></i>Object motion</label>
+    <label id="routeLabel" title="Show forecasts from 100 to 5,000 ms for the same starting point"><input type="checkbox" id="route" checked><i></i>Forecast path</label></div>
+  </div>
+  <div id="lookout" hidden>
+    <label title="Automatically detect objects in the frame"><input type="checkbox" checked id="autoDetect"><i></i>Detect objects</label>
+    <span id="lookState"></span>
+    <button id="learnObject"><svg><use href="#ic-plus"/></svg>Teach object</button>
+    <button id="openShelf" title="My objects"><svg><use href="#ic-box"/></svg><span class="shelfTitle">My objects </span> <span id="shelfCount">0</span></button>
+  </div>
+  <div id="tour" hidden><div><b id="tourStep"></b><span id="tourNote"></span></div>
+      <button id="tourReview" hidden>Replay</button><button id="tourEnd" class="square" title="End tour" aria-label="End tour"><svg><use href="#ic-close"/></svg></button></div>
+  <div class="guide" id="guide"><svg><use href="#ic-info"/></svg><span id="hint" aria-live="polite"></span><button id="clipStep" hidden>Show the block</button><button id="quickReplay" hidden>Replay 5 s</button><button id="quick" hidden>Start here</button></div>
+  <button id="endFull" hidden>Stop camera</button>
+ </section>
+ <aside>
+  <div class="block timing" id="timing">
+    <div class="block-title"><svg><use href="#ic-clock"/></svg><h2>Look ahead</h2><button id="autoTime" title="Pick a forecast time based on measured accuracy" aria-pressed="false">Auto</button><div class="time"><span id="horizon">200</span><span id="timeUnit">ms</span></div></div>
+    <div class="settings" role="group" aria-label="Forecast time. Top row in milliseconds, bottom row in seconds.">
+      <button data-ms="100" aria-pressed="false" title="100 milliseconds">100<span class="unit">ms</span></button><button data-ms="200" aria-pressed="true" title="200 milliseconds">200<span class="unit">ms</span></button>
+      <button data-ms="300" aria-pressed="false" title="300 milliseconds">300<span class="unit">ms</span></button><button data-ms="500" aria-pressed="false" title="500 milliseconds">500<span class="unit">ms</span></button><button data-ms="750" aria-pressed="false" title="750 milliseconds">750<span class="unit">ms</span></button>
+      <button data-ms="1000" aria-pressed="false">1 s</button><button data-ms="3000" aria-pressed="false">3 s</button><button data-ms="5000" aria-pressed="false">5 s</button>
+    </div>
+    <p id="longInfo" hidden></p>
+  </div>
+  <div class="block capture" id="capture">
+    <div class="block-title"><svg><use href="#ic-pose"/></svg><h2>Tracking</h2><button class="plain" id="configure" aria-label="Tracking settings" title="Tracking settings"><svg><use href="#ic-settings"/></svg></button></div>
+    <div class="row"><select id="detector" aria-label="Tracking mode"><option value="pose">Full body</option><option value="hand">Both hands</option><option value="mix">Body &amp; hands</option></select>
+    <button id="eyes" title="Enable camera-based gaze tracking" aria-pressed="false"><svg><use href="#ic-eye"/></svg><span>Gaze</span></button></div>
+    <details id="health" hidden>
+      <summary>Camera check</summary>
+      <div id="quality">
+        <p id="cameraAdvice"></p>
+        <dl><div><dt>Input frame</dt><dd id="pixels">–</dd></div>
+          <div><dt>Lighting</dt><dd id="light">–</dd></div>
+          <div><dt>Tracked points</dt><dd id="seen">–</dd></div>
+          <div><dt>Processing speed</dt><dd id="rateLabel">–</dd></div></dl>
+        <button id="lite">Use light mode</button>
+        <p class="meta">Light mode analyzes a smaller image and turns off gaze and object detection. The camera stays on.</p>
+      </div>
+    </details>
+  </div>
+  <div class="block metrics" id="stats">
+    <div class="block-title"><svg><use href="#ic-wave"/></svg><h2>Forecast error</h2><button class="plain" id="info" title="How to read this chart" aria-label="How to read this chart"><svg><use href="#ic-info"/></svg></button></div>
+    <p class="meta">As a share of the view width. Lower is better.</p>
+    <div class="values"><div><span><i class="line forecast"></i>Forecast</span><strong id="err">–</strong></div><div><span><i class="line baseline"></i>No movement</span><strong id="still">–</strong></div></div>
+    <div class="chart"><canvas id="history" width="640" height="184" aria-label="Errors for the forecast and for staying still"></canvas></div>
+    <p id="insight" class="insight"></p>
+    <div class="sample"><span id="sample"></span><span id="kind"></span></div>
+    <div class="replayRow"><button class="wide" id="filmBtn"><svg><use href="#ic-film"/></svg>Replay</button></div>
+    <button class="wide" id="compare"><svg><use href="#ic-chart"/></svg>Compare forecast times</button>
+  </div>
+  <div id="thing" class="block task" hidden>
+    <div class="block-title"><svg><use href="#ic-box"/></svg><h2 id="thingTitle">Which object will you reach for?</h2><button class="plain" id="thingHelp" aria-label="About targets"><svg><use href="#ic-info"/></svg></button></div>
+    <div class="row"><button id="scan"><svg><use href="#ic-search"/></svg>Scan now</button><button id="add"><svg><use href="#ic-plus"/></svg><span>Add</span></button></div>
+    <div class="row" id="deskTools" hidden><button id="reference" aria-pressed="false"><svg><use href="#ic-cam"/></svg><span>Capture background</span></button><button id="referenceHelp" aria-label="How to use a reference background" title="How to use a reference background"><svg><use href="#ic-info"/></svg></button></div>
+    <div id="targetActions"><button id="undoItem"><svg><use href="#ic-undo"/></svg>Undo</button><button id="clearItems">Clear targets</button></div>
+    <button id="sampleClip" class="wide" hidden><svg><use href="#ic-play"/></svg>Try sample video</button>
+    <button id="manageShelf" class="wide" hidden><svg><use href="#ic-box"/></svg>My objects</button>
+    <p id="deskAlert" role="status" hidden></p>
+    <p id="objStatus" class="meta"></p>
+    <div id="targets"></div>
+    <p id="objEvent" role="status" class="insight"></p>
+    <div class="sample" id="objCount"></div>
+    <button id="clipBook" class="wide" hidden><svg><use href="#ic-list"/></svg>Sample video help</button>
+  </div>
+  <div class="block play" id="play" hidden>
+    <div class="block-title"><svg><use href="#ic-game"/></svg><h2 id="gameHeading">Beat the forecast</h2><button class="plain" id="gameHelp" aria-label="Game instructions"><svg><use href="#ic-info"/></svg></button></div>
+    <div class="settings" id="players"><button data-players="1" aria-pressed="true">Solo</button><button data-players="2" aria-pressed="false">Two players</button></div>
+    <div id="rounds"></div><p id="gameNote" class="insight"></p><p id="timeGain" class="meta" hidden></p>
+    <div class="sample" id="gameCount"></div>
+  </div>
+  <div class="block" id="lesson" hidden>
+    <div class="block-title"><svg><use href="#ic-hand"/></svg><h2>Gestures</h2><button class="plain" id="gestureHelp" aria-label="Gesture help"><svg><use href="#ic-info"/></svg></button></div>
+    <p class="meta">Start at the dot. Swipe left or right, or teach up to three gestures of your own. Try drawing a V.</p>
+    <div class="row" id="newGesture"><input type="text" id="gestureName" aria-label="New gesture name" placeholder="Name your gesture" maxlength="22" autocomplete="off"><button id="teach" class="primary">Teach</button></div>
+    <div class="row" id="training" hidden><b id="progress"></b><button id="cancelLesson">Cancel</button></div>
+    <p id="gNotice" role="status" hidden></p>
+    <div id="gestures"></div>
+    <div id="reading"><span>First guess</span><strong id="guess">–</strong><span>Full gesture</span><strong id="outcome">–</strong></div>
+    <p class="meta">Gestures stay in this tab until you close or reload it.</p>
+  </div>
+  <div class="tools" id="sessionTools">
+    <button id="reset" title="Start a new run. Past runs remain in Results."><svg><use href="#ic-reset"/></svg><span>Reset</span></button>
+    <button id="export" disabled><svg><use href="#ic-dl"/></svg>Export CSV</button>
+  </div>
+ </aside>
+</div>
+</main>
+<footer><span id="footerText"></span><a class="doc" href="Project.html" target="_blank" rel="noopener">Components &amp; license ↗</a><span id="footerModel">MediaPipe · On device</span></footer>
+</div>
+<dialog id="dialog" aria-labelledby="title">
+  <div class="modal-head"><h2 id="title"></h2><button class="square" aria-label="Close" id="close"><svg><use href="#ic-close"/></svg></button></div>
+  <section id="quickPage" hidden>
+    <p class="leadText">Choose a way to try the forecast. You can switch at any time.</p>
+    <div class="pickers">
+      <button id="startFive"><svg><use href="#ic-wave"/></svg><span><b>Watch a 5 s forecast</b><small>See a hand move in a circle. Compare the prediction with what happened. No camera needed.</small></span><svg><use href="#ic-next"/></svg></button>
+      <button id="tryPointer"><svg><use href="#ic-mouse"/></svg><span><b>Draw with a mouse or finger</b><small>Draw a curve with your finger or mouse. Check the forecast in slow motion.</small></span><svg><use href="#ic-next"/></svg></button>
+      <button id="tryHand"><svg><use href="#ic-cam"/></svg><span><b>Start camera at a desk</b><small>Show an open palm. We’ll guide you through your first move.</small></span><svg><use href="#ic-next"/></svg></button>
+      <button id="tryBody"><svg><use href="#ic-pose"/></svg><span><b>Start full-body tracking</b><small>Step back until your shoulders and wrists are visible.</small></span><svg><use href="#ic-next"/></svg></button>
+      <button id="tryClip"><svg><use href="#ic-play"/></svg><span><b>Try sample video</b><small>Teach the tracker to recognize a block, then see where it might go. This switches to the sample video.</small></span><svg><use href="#ic-next"/></svg></button>
+      <button id="tryObjects"><svg><use href="#ic-box"/></svg><span><b>Try objects with the camera</b><small>Show an object and see if the app can predict which one you’ll reach for.</small></span><svg><use href="#ic-next"/></svg></button>
+    </div>
+    <p class="meta">Your browser may ask for camera access. Images are processed in this browser.</p>
+  </section>
+  <section id="filmPage" hidden>
+    <div class="filmOptions"><select id="filmHand" aria-label="Hand to replay"></select>
+      <select id="filmH" aria-label="Forecast time for replay"></select>
+      <select id="filmSpeed" aria-label="Replay speed"><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option></select></div>
+    <div id="filmStage"><canvas id="film" width="1200" height="720" aria-label="Observation, forecast and actual position"></canvas>
+      <span id="filmStamp"></span><span id="filmError"></span></div>
+    <div class="filmLegend"><span class="teal">● Start</span><span class="lilac">◉ Forecast</span><span class="gold">◎ Actual</span></div>
+    <div class="filmNav"><button id="filmRun" class="square" aria-label="Play replay"><svg><use href="#ic-play"/></svg></button><button id="filmPrev" class="square" aria-label="Previous observation"><svg><use href="#ic-left"/></svg></button>
+      <input id="filmTime" type="range" min="0" value="0" step="1" aria-label="Observation to replay">
+      <button id="filmNext" class="square" aria-label="Next observation"><svg><use href="#ic-next"/></svg></button>
+      <button id="filmWorst">Largest error</button></div>
+    <p id="filmText"></p><p class="meta">Replay shows up to eight seconds of recent motion using tracked points and the original forecasts. Camera footage is not recorded.</p>
+  </section>
+  <section id="journalPage" hidden>
+    <p>Review a run and download its results as a CSV. Motion exports include all forecast times for each saved run.</p>
+    <div id="results"></div>
+    <p class="meta">This list shows active runs and the six most recently completed runs. It lives in this tab. Save anything you want to keep before closing it.</p>
+    <button id="clearJournal" class="wide">Remove past runs</button>
+    <div id="journalStatus" role="status"></div>
+  </section>
+  <section id="manualPage" hidden>
+    <label class="srOnly" for="chapter">Choose a guide topic</label>
+    <select id="chapter"></select>
+    <div id="manualText"></div>
+    <div class="row bookNav"><button id="bookBack">Previous</button><button id="bookNext">Next</button></div>
+    <button id="backHelp" class="wide">Back to help</button>
+  </section>
+  <section id="helpPage"><p class="aboutLinks"><a class="doc" href="Project.html" target="_blank" rel="noopener">How it works &amp; license ↗</a><a class="doc" href="Demo-Guide.pdf" target="_blank" rel="noopener">PDF guide ↗</a></p><button class="wide" id="openGuide"><svg><use href="#ic-list"/></svg>Demo guide</button><button id="howStart" class="wide">Take the tour</button>
+    <details open><summary>Motion and the ghost</summary>
+<p>Choose <b>Try a rhythm</b> and set <b>Look ahead</b> to <b>5 s</b>. Let the example run for 15 seconds. Open <b>Replay</b> to check it. In Pointer mode, draw a circle, then reverse direction.</p>
+<p>Mint shows the observation. Purple shows the forecast at your selected time. The trail is the past. The dotted path connects estimates from the same frame and may show a single cycle for repeating motion.</p>
+<p>Choose <b>Start camera</b> and allow access. For <b>Full body</b>, step back until your shoulders and wrists are visible. For <b>Both hands</b>, show your palms and wrists. <b>Body &amp; hands</b> uses both detectors and may be slower. Shoulder and elbow motion can suggest a direction before your wrist moves.</p>
+<p>For a close-up use Both hands. In <b>Tracking settings</b> you can mirror the camera, choose a resolution, lock Hand A or Hand B and hide the camera image. Pause keeps the camera open. Use <b>Stop camera</b> to release it.</p></details>
+<details><summary>Objects and reaches</summary>
+<p>Choose <b>Objects</b> and <b>Try sample video</b>. Tap <b>Show the block</b>, then <b>Teach object</b>. Select its edges and pattern, enter a name and choose <b>Teach</b>. Select <b>Play motion</b> to see if the app recognizes it again.</p>
+<p>With the camera still, choose <b>Capture background</b> while the table is empty. Add an item, remove your hand and wait. If it has no name, edit the target or teach the object. Shadows and changing light can create false detections. <b>Scan now</b> works on paused frames too.</p>
+<p>Turn on <b>Detect objects</b> and <b>Object motion</b>. Slide a patterned item slowly. A purple diamond predicts where the item might be. A forecast outside the view stops at the edge. A still or hidden object may have no diamond.</p>
+<p>Start outside the circles. Reach for a target. The ring marks the locked guess. Scoring uses a later entry into a circle on screen. It cannot verify touch in the real world. Direction scores from 0 to 100 are rankings, not probabilities.</p></details>
+<details><summary>Fake-out and Reaction</summary>
+<p>Pick a time before each game. Hold the green dot in Start until the cue. In <b>Fake-out</b>, start toward one target and switch after the guess locks. The first guess decides the score. Play five rounds per player.</p>
+<p>In <b>Reaction</b>, wait for a green target and move to it. A false start gets a retry. The response time includes device latency. Choose <b>Pointer</b> and focus the view to play with Enter and the arrow keys. You can also use a finger or a hand.</p>
+<p>Look ahead affects the position forecast. At 5 s you have up to 6 seconds to finish. Only real movements count toward your lead and score.</p></details>
+<details><summary>Calibrate gaze</summary><p>Face the camera. Select <b>Gaze</b>. Keep your head still while looking at the six yellow dots. The last dot checks the center. Try again with more light if the check fails.</p><p>The yellow point gives a rough screen position. A dashed ring may appear for steady gaze motion at 1, 3 or 5 seconds. Gaze can adjust a movement already in progress. Recalibrate after moving or resizing the window. Select Gaze again to turn it off.</p></details>
+<details><summary>Errors, Auto and replay</summary><p>Forecasts are recorded before their outcomes. A 5 s forecast needs five seconds of continuous input before it can be checked. Pause to switch times without retraining. The yellow replay ring shows the later observation.</p>
+<p>Error is distance divided by view width. For example, 3% is 30 pixels in a 1,000-pixel view. The chart uses up to 120 recent checked hand or pointer forecasts. It does not measure gaze, object or full-body accuracy.</p>
+<p><b>Compare forecast times</b> uses matching starts for all eight times. Allow 10–15 seconds. <b>Auto</b> needs 20 common starts. It prefers the longest time with at least 75% of errors within 5% of view width. When none qualify it uses 100 ms. Tracking gaps remove uncheckable forecasts.</p></details>
+<details><summary>Video, exports and privacy</summary><p>Use a local video, pointer or example without camera access. Slower playback leaves the forecast on video time. Seeking breaks continuity. A half-speed clip needs ten seconds of playback to check a five-second forecast.</p><p>Images are analyzed in this browser. The hosted app retrieves its files from the site. The downloadable app includes them for offline use. The app does not upload camera frames, video, results or profiles.</p><p>Open <b>Results</b> to review runs or export CSV. Save your profile and object collection separately. Collections contain a small color sample of each item. Closing or reloading this tab clears unsaved session data.</p></details>
+<details id="gestureGuide"><summary>Teach a gesture</summary><p>Select <b>Gestures</b>, enter a name such as Corner and choose <b>Teach</b>. Start at the center, wait for the cue and draw the same shape three times. Pause at the end or lift your finger.</p><p>Draw it again. Compare the first guess with the full gesture. Similar beginnings can delay the guess. In Pointer mode use Enter and arrow keys, or draw with a mouse or finger. A 5 s horizon allows up to 6 seconds to draw. Closing this tab clears custom gestures.</p></details>
+
+</section>
+  <section id="comparePage" hidden>
+    <p id="basis"></p>
+    <div class="scroll"><table><thead><tr><th>Time</th><th>Model</th><th>No movement</th><th>Constant speed</th></tr></thead><tbody id="accuracy"></tbody></table></div>
+    <p id="summary"></p>
+    <div id="recommendation"><span id="advice"></span><button id="useAdvice" hidden>Use</button></div>
+    <div id="evidenceBox">
+      <div class="block-title"><h2>Inspect one forecast</h2><span id="evLabel"></span></div>
+      <canvas id="evidence" width="1000" height="600"></canvas>
+      <input id="moment" type="range" min="0" value="0" aria-label="Select an observation">
+      <div id="evLegend"><span class="teal">● Start</span><span class="lilac">◉ Forecast</span><span class="gold">◎ Actual</span></div>
+      <p id="evText"></p>
+    </div>
+    <button class="wide" id="allCSV"><svg><use href="#ic-dl"/></svg>Export comparison CSV</button>
+  </section>
+  <section id="configPage" hidden>
+    <p>Choose the active hand for objects and games. You can also hide the camera image and show only the tracked figure.</p>
+    <label>Active hand<select id="choice"><option value="auto">Automatic</option><option value="0">Hand A</option><option value="1">Hand B</option></select></label>
+    <label><input id="showVideo" type="checkbox" checked><i></i>Show camera or video behind the figure</label>
+    <label><input id="mirror" type="checkbox" checked><i></i>Mirror webcam</label>
+    <label>Camera resolution<select id="size"><option value="640">640 × 360</option><option value="960" selected>960 × 540</option><option value="1280">1280 × 720</option></select></label>
+    <label>Camera<select id="device"><option value="">Default camera</option></select></label>
+    <p class="meta">The camera list updates after you grant permission. Changing camera or resolution restarts the live feed. Changing the hand or mirror setting starts a new run.</p>
+    <button id="saveSettings" class="primary wide">Apply settings</button>
+  </section>
+  <section id="profilePage" hidden>
+    <p>Camera and personal video sessions help the model learn how you speed up and slow down. Pointer, examples and games use separate models.</p>
+    <div class="countBox"><strong id="learnCount"></strong><span>checked forecasts across all times</span></div>
+    <p>This profile lives in this tab. Save it to a file to use it later. It contains no images, facial data, gaze calibration or motion paths.</p>
+    <div class="row"><button id="saveProfile"><svg><use href="#ic-dl"/></svg>Save</button><button id="import"><svg><use href="#ic-upload"/></svg>Open profile</button></div>
+    <input type="file" id="profileFile" accept=".json,application/json" hidden>
+    <p class="meta">Opening a file replaces the current profile and starts a new run. Save your profile first if you want to keep it.</p>
+    <button id="erase" class="wide">Clear learned data</button>
+    <p id="profileMsg" role="status"></p>
+  </section>
+  <section id="referencePage" hidden>
+    <p>Keep the camera still. You can detect items even if the model has no name for them.</p>
+    <ol class="steps"><li>Clear the view and keep the camera still.</li><li>Choose <b>Capture background</b> then introduce an object.</li><li>Move your hand away. Wait a moment, then choose the new target from the list and name it.</li></ol>
+    <p class="meta">A small reference image is kept for this input only. Shadows, people and lighting changes may appear as objects. Capture a new background if the camera moves.</p>
+    <button class="primary wide" id="refOK">Got it</button>
+  </section>
+  <section id="lessonObjectPage" hidden>
+    <p id="cropHelp">Drag a box around the object or tap its center. Include a distinctive pattern and an edge. You can also use the arrow keys and + or −.</p>
+    <canvas id="cropView" width="1000" height="600" tabindex="0" aria-label="Select the object to teach" aria-describedby="cropHelp"></canvas>
+    <div class="cropControls"><span id="cropSize"></span><button id="smaller" aria-label="Shrink selection">−</button><button id="larger" aria-label="Enlarge selection">+</button><button id="centerCrop">Center</button></div>
+    <label>Object name<input id="ownName" type="text" maxlength="24" autocomplete="off" placeholder="Example – Red box"></label>
+    <p class="errorText" id="cropError" role="alert" hidden></p>
+    <div class="row"><button id="cancelCrop">Cancel</button><button id="confirmCrop" class="primary">Teach</button></div>
+    <p class="meta">Show the item again from a similar angle and in similar light. Learned items stay in this tab. You can save the collection to a file.</p>
+  </section>
+  <section id="shelfPage" hidden>
+    <p>Teach up to eight distinctive objects. Try a colorful box. Matching uses the colors and patterns inside your selection.</p>
+    <div id="shelfList"></div>
+    <p id="shelfHint" class="meta" hidden>Start the camera or open a video to teach an object.</p>
+    <button id="teachMore" class="wide">Teach a new object</button>
+    <div class="row"><button id="saveShelf"><svg><use href="#ic-dl"/></svg>Save</button><button id="readShelf"><svg><use href="#ic-upload"/></svg>Open collection</button></div>
+    <input type="file" id="shelfFile" hidden accept=".json,application/json">
+    <p id="shelfNote" role="status"></p>
+    <p class="meta">Saved collections contain names, sizes, mirror settings and a 10 × 10 pixel color sample per object. Opening a collection adds new names to your list. Unsaved items disappear when you close the tab.</p>
+    <details><summary>Which objects can the model recognize?</summary><p id="classList"></p></details>
+  </section>
+  <section id="targetPage" hidden>
+    <p id="targetType" class="meta"></p>
+    <label>Target name<input id="name" type="text" maxlength="24" autocomplete="off"></label>
+    <label>Target radius<input id="radius" type="range" min="24" max="110" step="1" value="55"><span id="radText"></span></label>
+    <label id="followRow" hidden><input type="checkbox" id="followItem" checked><i></i>Track this object in the frame</label>
+    <button id="teachTarget" class="wide" hidden>Teach this object’s appearance</button>
+    <p id="targetError" role="alert" hidden></p>
+    <div class="row"><button id="saveTarget" class="primary">Save</button><button id="moveTarget">Move</button><button id="deleteTarget">Delete</button></div>
+  </section>
+</dialog>
+<!--ASSETS-->
+<script>/*CODE*/</script>
+</body></html>

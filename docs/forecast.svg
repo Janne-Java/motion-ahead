@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="396" viewBox="0 0 600 396" role="img" aria-labelledby="name detail">
+<title id="name">Forecast and observed position</title><desc id="detail">The mint point shows the start. The purple forecast at five seconds is compared with the actual yellow point.</desc>
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#435a76" opacity=".56"/></pattern>
+<radialGradient id="halo"><stop stop-color="#7c62bd" stop-opacity=".3"/><stop offset="1" stop-color="#7c62bd" stop-opacity="0"/></radialGradient>
+<linearGradient id="trail"><stop stop-color="#67e9cc" stop-opacity="0"/><stop offset="1" stop-color="#67e9cc"/></linearGradient></defs>
+<rect width="600" height="396" rx="26" fill="#101c2c"/><rect width="600" height="396" rx="26" fill="url(#grid)"/><circle cx="378" cy="194" r="192" fill="url(#halo)"/>
+<g fill="none" stroke="#516981" stroke-width="2.5" stroke-linecap="round"><path d="M26 54V26H54M546 26H574V54M26 342V370H54M546 370H574V342"/></g>
+<g fill="none" stroke-linecap="round">
+<path stroke="url(#trail)" stroke-width="6" d="M10 240C65 275 88 337 158 262"/>
+<path stroke="#c3a9ff" stroke-width="3" stroke-dasharray="6 8" d="M158 262 C189 221 203 161 239 136 S336 75 405 121 S513 210 475 279"/>
+<circle cx="158" cy="262" r="28" fill="#69efd1" fill-opacity=".09" stroke="#60e9cf" stroke-opacity=".42" stroke-width="2"/>
+<circle cx="158" cy="262" r="17" fill="#0d2730" stroke="#60e9cf" stroke-width="3"/><circle cx="158" cy="262" r="8" fill="#60e9cf"/>
+<g stroke="#c4a4ff" fill="#251d42" stroke-width="3"><circle cx="239" cy="136" r="8"/><circle cx="405" cy="121" r="9"/><circle cx="475" cy="279" r="20"/><circle cx="475" cy="279" r="10"/></g>
+<path d="M454 278L365 252" stroke="#ffca79" stroke-width="1.8" stroke-dasharray="3,5"/>
+<circle cx="351" cy="248" r="15" stroke="#ffca79" stroke-width="3" fill="#2f2c33"/><circle cx="351" cy="248" r="5" fill="#ffca79"/></g>
+<g font-family="system-ui,sans-serif" font-weight="650" font-size="21" fill="#dfceff" text-anchor="middle">
+<text x="146" y="319" fill="#77efd9">Now</text><text x="212" y="108">+1 s</text><text x="429" y="90">+3 s</text><text x="474" y="330">+5 s</text><text x="346" y="213" fill="#ffdb99">Actual</text></g></svg>

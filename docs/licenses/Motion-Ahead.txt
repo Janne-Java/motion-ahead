@@ -1,0 +1,78 @@
+Motion Ahead Personal Use and Evaluation License
+Version 1.0, applicable to Motion Ahead 2.3.0
+Copyright 2026 the respective Motion Ahead rights holders.
+All rights reserved except as granted below.
+
+1. Scope
+
+"Project Materials" means the copyrightable original code, interface,
+documentation, tests, illustrations and sample content of Motion Ahead
+distributed with this license, to the extent the applicable rights holder
+is entitled to license them. "You" is the individual or entity exercising
+the permissions below. Third-party components are excluded under section 5.
+
+2. Free personal use and evaluation
+
+You may download, copy, inspect, build, run and privately modify the Project
+Materials worldwide, without a fee, for your own personal, non-commercial
+use. You may demonstrate the unmodified app for non-commercial teaching
+or learning. An individual or entity may also make private copies and run
+non-production tests solely to evaluate whether to request a commercial
+license. This evaluation permission excludes production use, client work,
+revenue-generating use and incorporation into a commercial offering.
+
+Keep this license and the relevant copyright and attribution notices with
+your copies. To share the project, point people to the original public
+repository, project site or release. No other redistribution, public hosting,
+sublicensing or publication of modified copies is granted under this license.
+
+3. Commercial use requires a separate written agreement
+
+Before using the Project Materials, in whole or in part, for commercial
+purposes, obtain a separate written commercial license signed by you and
+the authorized rights holder or holders. This applies to original and
+modified versions, including commercial internal deployment, paid client
+projects, resale, paid or advertising-supported services, commercial
+hosting and integration into a commercial product or service.
+
+The commercial agreement must specify the authorized uses and compensation,
+including any agreed revenue share, its calculation basis, threshold,
+reporting and payment terms. Commercial terms are negotiated before use.
+This public license sets no royalty rate or revenue threshold. Reaching a
+particular level of revenue does not create permission. A request, silence,
+a payment or a public discussion alone does not grant a commercial license.
+
+See COMMERCIAL.md in the project for the request procedure.
+
+4. Limits and termination
+
+The permissions in section 2 are conditional on compliance with this
+license. If you breach these conditions, those permissions end and you
+must stop use and remove unauthorized copies, subject to mandatory law.
+No rights to use names or branding to suggest endorsement are granted.
+The license does not claim ownership of your input, movements, videos,
+personal notes or exported data.
+
+5. Third-party material and other rights
+
+The license does not cover third-party models, libraries, runtimes,
+fonts, independent notices or other third-party works. Their own terms
+govern them, including rights to use them independently and commercially.
+See COMPONENTS.md and the bundled licenses directory. No share of revenue
+is claimed through this license for independently used third-party works,
+unprotected ideas or an independent implementation without Project Materials.
+
+Nothing here restricts rights under applicable mandatory law, including
+non-waivable software exceptions, or permissions granted independently
+under the GitHub Terms of Service, including viewing and forking a public
+repository through GitHub. All rights not granted are reserved.
+
+6. Warranty and liability
+
+The Project Materials are provided as available, without warranties of
+accuracy, suitability, merchantability or fitness for a particular purpose,
+to the extent permitted by law. Predictions may fail. Do not rely on them
+for safety, medical or other high-stakes decisions. To the extent permitted
+by law, rights holders are not liable for loss or damage arising from use
+or inability to use the Project Materials. Nothing in this license excludes
+liability or rights that applicable law does not allow to be excluded.

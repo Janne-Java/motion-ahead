@@ -1,0 +1,71 @@
+Motion Ahead 2.3.0
+Bundled components
+
+Google MediaPipe, Copyright The MediaPipe Authors
+@mediapipe/tasks-vision 0.10.35, Apache License 2.0
+https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-0.10.35.tgz
+https://github.com/google-ai-edge/mediapipe
+Google MediaPipe Hand Landmarker, float16, version 1
+https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+https://huggingface.co/litert-community/MediaPipe-HandLandmarker-Full/blob/main/hand_landmarker.task
+https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker/web_js
+
+Google MediaPipe Pose Landmarker Lite, float16, version 1
+https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task
+https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker/web_js
+
+Google MediaPipe Face Landmarker, float16, version 1
+https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/web_js
+
+Google MediaPipe Object Detector, EfficientDet-Lite0, int8, version 1
+https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/int8/1/efficientdet_lite0.tflite
+https://ai.google.dev/edge/mediapipe/solutions/vision/object_detector/web_js
+
+SHA-256 of original files before compression
+55d7ab624fbb70dcc5adc4ae6d7ea9cfcb569139d3dbfbf2b1deafcb966bc0fe  vision_bundle.mjs
+e7fd9858e8e8f221d9b96eddc11f8e077f263e0b7bbd79d3cbe882b134274f8c  vision_wasm_internal.js
+6a5c64584c2ab61c763b6e204afbdbc7ce1caf7f5216187322bca8df94f646bc  vision_wasm_internal.wasm
+fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1  hand_landmarker.task
+59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a  pose_landmarker_lite.task
+64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff  face_landmarker.task
+0720bf247bd76e6594ea28fa9c6f7c5242be774818997dbbeffc4da460c723bb  efficientdet_lite0.tflite
+
+Apache-2.0.txt contains the MediaPipe project license. 
+Version 0.10.35 did not ship with a separate NOTICE file. For completeness
+Third-Party-Notices.txt also includes the third-party acknowledgments from
+the MediaPipe Tasks Vision 1.5.0 distribution. Some may only apply to that build.
+The application wraps the assets for local use. The original task files
+are recovered from base64 and gzip before use.
+
+Bundled fonts · SIL Open Font License 1.1
+Manrope, Copyright 2018 The Manrope Project Authors
+https://github.com/google/fonts/tree/main/ofl/manrope
+IBM Plex Mono Medium, Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+https://github.com/google/fonts/tree/main/ofl/ibmplexmono
+The PDF uses Manrope and IBM Plex Sans.
+https://github.com/google/fonts/tree/main/ofl/ibmplexsans
+See OFL-Manrope.txt, OFL-Plex.txt and OFL-PlexSans.txt.
+
+ColorBlock.webm is a programmatically rendered sample clip for this app.
+It contains no webcam footage or recordings of people.
+
+License and component references
+The project terms in Motion-Ahead.txt apply only to original protected
+Motion Ahead materials. Third-party rights remain with their licensors.
+
+MediaPipe Tasks Vision 0.10.35 and the listed model bundles · Apache-2.0
+https://github.com/google-ai-edge/mediapipe/issues/6306
+https://huggingface.co/litert-community/MediaPipe-HandLandmarker-Full
+https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Lite
+https://huggingface.co/litert-community/MediaPipe-FaceLandmarker
+https://huggingface.co/litert-community/MediaPipe-ObjectDetector-EfficientDet-Lite0
+
+The decoded file sizes and hashes, individual model members, application
+font versions, PDF source fonts and full notice heading index are listed
+in Components.json. Source URLs are attribution references. The running
+app restores local payloads and does not request these external URLs.
+
+The supplemental third-party notice text is from a different distribution.
+Its headings must not be used as evidence that those versions are linked
+into the bundled runtime. See COMPONENTS.md in the source project.
