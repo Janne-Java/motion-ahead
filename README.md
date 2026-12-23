@@ -1,5 +1,7 @@
 # Motion Ahead
 
+[Try the live demo](https://janne-java.github.io/motion-ahead/) · [Download the full ZIP](https://github.com/Janne-Java/motion-ahead/releases/download/v2.3.0/MotionAhead_2.3.0.zip) · [User guide](USER_GUIDE.md) · [Components](COMPONENTS.md) · [Commercial licensing](COMMERCIAL.md)
+
 **Where will your hand be in five seconds?** Watch a forecast appear, change direction and replay what actually happened. Motion Ahead is a browser experiment in motion prediction for a mouse, touch screen, webcam or local video.
 
 **Try it online** via the website in the repository’s **About** section. **Run it offline** via **Releases → v2.3.0 → Assets → MotionAhead_2.3.0.zip**. The first demo works without a camera.
